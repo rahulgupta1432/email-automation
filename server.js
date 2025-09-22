@@ -7,7 +7,7 @@ const chalk = require("chalk");
 const connectDB = require("./config/db");
 const emailRoute = require('./route/emailRoute')
 const scheduleEmails = require('./utilis/scheduleEmails')
-const { restrictToPostman } = require('./middleware/authMiddleware');
+// const { restrictToPostman } = require('./middleware/authMiddleware');
 const { scrapeRPSL } = require("./temp"); // export function from scraper.js
 
 
