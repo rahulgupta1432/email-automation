@@ -95,7 +95,7 @@ const getUnsentEmails = async () => {
   try {
     const unsentEmails = await Email.aggregate([
       { $match: { send: false } }, // Filter emails where send is false
-      { $sample: { size: 10 } }, // Get random 10 emails
+      { $sample: { size: 50 } }, // Get random 10 emails
     ]);
     
     if (unsentEmails.length === 0) {
