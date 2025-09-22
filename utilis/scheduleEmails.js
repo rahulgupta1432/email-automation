@@ -11,9 +11,11 @@ let isProcessing = false;
 const scheduleEmails = () => {
     console.log("Starting email scheduling...");
     // Cron job: run every hour from 9AM to 1PM & 3PM TO 5PM IST, Monday to Friday (0 9-14,15-17 * * 1-5) 
-    
+
     cron.schedule(
-      "0 9-14,15-17 * * 1-5",
+      "0 9-14,15-17 * * 1-5", 
+      // "0 9-12,15-17 * * 1-5",
+      // "*/1 * * * *",  //every minute for testing
       // "58 18 * * 1-5",
       async () => {
         if (isProcessing) {
