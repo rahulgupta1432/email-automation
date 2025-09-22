@@ -14,6 +14,8 @@ const { scrapeRPSL } = require("./temp"); // export function from scraper.js
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+const Flag = process.env.Flag === 'true';
+
 connectDB();
 
 app.use(express.json());
@@ -52,10 +54,13 @@ app.get("/rpsl", async (req, res) => {
 });
 
 // Start the server
-app.listen(PORT, () => {
-  console.log(chalk.green(`Server is running on port ${PORT}`));
-});
-
+if (Flag) {
+  var server = app.listen(PORT, () => {
+    console.log(chalk.green(`Server is running on port ${PORT}`));
+  });
+} else {
+  console.log(chalk.red("Server is disabled by Flag = false. Not starting the server."));
+}
 
 app.all('*', (req, res, next) => {
    return res.status(404).json({
