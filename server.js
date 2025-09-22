@@ -40,8 +40,6 @@ app.get("/", (req, res) => {
 app.use('/api/v1/email',emailRoute)
 
 
-
-
 app.get("/rpsl", async (req, res) => {
   try {
     console.log(chalk.blue("Scraping RPSL data..."));
