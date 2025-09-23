@@ -31,6 +31,12 @@ if (isWeekday) {
   console.log(chalk.blue("Today is a weekend, no emails will be sent."));
 }
 
+
+
+
+
+
+
 // Add a route for the root URL
 app.get("/", (req, res) => {
   res.send("Welcome to the Email Scheduler!"); // Simple response for root URL

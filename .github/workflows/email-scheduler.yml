@@ -1,0 +1,30 @@
+name: Email Scheduler
+
+on:
+  schedule:
+    # Run every hour from 9 AM to 5 PM IST, Monday to Friday
+    # - cron: '0 3-11 * * 1-5' # GitHub Actions runs in UTC
+      - cron: '* * * * *'
+  workflow_dispatch: # allows manual trigger
+
+jobs:
+  send-emails:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run Email Scheduler
+        run: node utils/sendEmails.js
+        env:
+          MONGO_URI: ${{ secrets.MONGO_URI }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_PASS: ${{ secrets.GMAIL_PASS }}
