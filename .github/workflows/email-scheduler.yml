@@ -17,7 +17,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v3
         with:
-          node-version: '18'
+          node-version: '20.18.1'
 
       - name: Install dependencies
         run: npm install
@@ -25,6 +25,6 @@ jobs:
       - name: Run Email Scheduler
         run: node server.js
         env:
-          MONGO_URI: ${{ secrets.PROD_MONGO_URI }}
-          GMAIL_USER: ${{ secrets.PROD_EMAIL }}
-          GMAIL_PASS: ${{ secrets.PROD_GMAIL_PASSWORD }}
+          PROD_MONGO_URI: ${{ secrets.PROD_MONGO_URI }}
+          PROD_EMAIL: ${{ secrets.PROD_EMAIL }}
+          PROD_GMAIL_PASSWORD: ${{ secrets.PROD_GMAIL_PASSWORD }}
