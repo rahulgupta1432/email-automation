@@ -3,7 +3,7 @@ name: Email Scheduler
 on:
   schedule:
     # Runs every minute for testing purposes; change as needed
-    - cron: '* * * * *'
+    # - cron: '* * * * *'
   workflow_dispatch: # allows manual trigger
 
 jobs:
