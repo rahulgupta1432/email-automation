@@ -18,7 +18,6 @@ router.get('/send-one', async (req, res) => {
   if (!email) {
     return res.status(400).json({ success: false, message: "Email address is required in query" });
   }
-
   try {
     await sendEmail(email);
     console.log(chalk.green(`Manual API email sent to: ${email}`));
