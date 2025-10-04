@@ -1,0 +1,30 @@
+name: Email Scheduler
+
+on:
+  schedule:
+    # Runs every minute for testing purposes; change as needed
+    # - cron: '* * * * *'
+  workflow_dispatch: # allows manual trigger
+
+jobs:
+  send-emails:
+    runs-on: ubuntu-latest
+    env:                      # 👈 ENV yehan hona chahiye
+      PROD_MONGO_URI: ${{ secrets.PROD_MONGO_URI }}
+      PROD_EMAIL: ${{ secrets.PROD_EMAIL }}
+      PROD_GMAIL_PASSWORD: ${{ secrets.PROD_GMAIL_PASSWORD }}
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20.18.1'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run Email Scheduler
+        run: node server.js
