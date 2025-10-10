@@ -25,3 +25,5 @@ yarn-debug.log*
 yarn-error.log*
 
 RPSL data.json
+Valid_RPSL.json
+RPSL.emails_old.json

@@ -13,9 +13,9 @@ const scheduleEmails = () => {
     // Cron job: run every hour from 9AM to 1PM & 3PM TO 5PM IST, Monday to Friday (0 9-14,15-17 * * 1-5) 
 
     cron.schedule(
-      // "0 9-12,15-17 * * 1-5", 
+      "0 9-12,15-17 * * 1-5", 
       // "0 9-12,15-17 * * 1-5",
-      "*/1 * * * *",  //every minute for testing
+      // "*/1 * * * *",  //every minute for testing
       // "58 18 * * 1-5",
       async () => {
         if (isProcessing) {
@@ -36,11 +36,11 @@ const scheduleEmails = () => {
         const currentHour = moment().tz("Asia/Kolkata"); // Get the current time in IST
   
         // Check if it's after 5:10 PM
-        // if (currentHour.isAfter(moment("17:10", "HH:mm"))) {
-        //   console.log(chalk.blue("It's after business hours, no more emails will be sent today."));
-        //   isProcessing = false; // Reset the flag if no emails will be sent
-        //   return;
-        // }
+        if (currentHour.isAfter(moment("17:10", "HH:mm"))) {
+          console.log(chalk.blue("It's after business hours, no more emails will be sent today."));
+          isProcessing = false; // Reset the flag if no emails will be sent
+          return;
+        }
   
         try {
           const emailsToSend = await getUnsentEmails();

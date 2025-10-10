@@ -23,6 +23,7 @@
     "node-cron": "^3.0.3",
     "nodemailer": "^6.9.15",
     "nodemon": "^3.1.10",
+    "puppeteer": "^24.24.0",
     "xss-clean": "^0.1.4"
   },
   "keywords": [],

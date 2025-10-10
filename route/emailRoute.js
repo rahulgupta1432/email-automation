@@ -2,6 +2,7 @@ const express = require("express");
 const { getSentEmails,getNotSentEmails,deleteEmails,getAllEmails,deleteGmailRecords } = require('../controller/emailController');
 const { sendEmail } = require("../config/gmailConfig");
 const chalk = require("chalk");
+const { scrapeAllInfo } = require("../controller/scrapperController");
 const router = express.Router();
 
 router.route('/all').get(getAllEmails);
@@ -27,6 +28,9 @@ router.get('/send-one', async (req, res) => {
     return res.status(500).json({ success: false, message: "Failed to send email", error });
   }
 });
+
+
+router.route("/scrape").get(scrapeAllInfo);
 
 
 module.exports = router; 

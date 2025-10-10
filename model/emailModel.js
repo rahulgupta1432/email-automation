@@ -14,9 +14,11 @@ const emailSchema = new mongoose.Schema({
     type: Boolean,
     default: false,
   }
-},{
-    timestamps:true
-});
+},
+ {
+    strict: false, // allow any field dynamically
+    timestamps: true, // add createdAt & updatedAt
+  });
 
 // Create the model
 const Email = mongoose.model('Email', emailSchema);
