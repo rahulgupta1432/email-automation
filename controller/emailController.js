@@ -10,7 +10,7 @@ const getAllEmails = async (req, res) => {
     res.status(200).json({
       status: "success",
       count: allEmails.length,
-      data: allEmails,
+      data: "Please Contact Admin :)",
     });
   } catch (error) {
     console.error("Error fetching  emails:", error);
