@@ -29,7 +29,6 @@ router.get('/send-one', async (req, res) => {
   }
 });
 
-
 router.route("/scrape").get(scrapeAllInfo);
 
 
