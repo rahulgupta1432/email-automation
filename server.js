@@ -9,10 +9,12 @@ const emailRoute = require('./route/emailRoute')
 const scheduleEmails = require('./utilis/scheduleEmails')
 // const { restrictToPostman } = require('./middleware/authMiddleware');
 const { scrapeRPSL } = require("./temp"); // export function from scraper.js
+const googleRoute = require('./route/googleRoute');
 
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+
 
 // const Flag = process.env.Flag == 'true';
 
@@ -44,6 +46,7 @@ app.get("/", (req, res) => {
 
 // app.use('/api/v1/email',restrictToPostman,emailRoute)
 app.use('/api/v1/email',emailRoute)
+app.use('/api/v1/google', googleRoute);
 
 
 app.get("/rpsl", async (req, res) => {
@@ -68,6 +71,9 @@ app.all('*', (req, res, next) => {
     message: `Can't find ${req.originalUrl} on this server!`,
   });
 });
+
+
+
 
 // Handle uncaught exceptions
 process.on("uncaughtException", (err) => {

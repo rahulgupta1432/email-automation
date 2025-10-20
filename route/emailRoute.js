@@ -3,6 +3,10 @@ const { getSentEmails,getNotSentEmails,deleteEmails,getAllEmails,deleteGmailReco
 const { sendEmail } = require("../config/gmailConfig");
 const chalk = require("chalk");
 const { scrapeAllInfo } = require("../controller/scrapperController");
+const Email = require("../model/emailModel");
+const User = require("../model/userModel");
+const Rpsl = require("../model/RpslModel");
+const sendEmailDynamic = require("../config/gmailConfigDynamic");
 const router = express.Router();
 
 router.route('/all').get(getAllEmails);
@@ -29,7 +33,53 @@ router.get('/send-one', async (req, res) => {
   }
 });
 
-router.route("/scrape").get(scrapeAllInfo);
+
+router.route("/scrape").get(scrapeAllInfo);   //ITF Ship Be Sure
+
+
+router.get("/submit", async (req, res) => {
+  const { userId, role,subject } = req.query;
+  if (!userId || !role) return res.status(400).json({ error: "userId and role required" });
+
+  try {
+    const user = await User.findById(userId);
+    if (!user || !user.refresh_token) return res.status(400).json({ error: "User Gmail not connected" });
+
+    const recipients = await Rpsl.find({ send: false });
+
+
+    for (const rpsl of recipients) {
+      try {
+        // await sendEmailDynamic(user, rpsl.email, role);
+        await sendEmailDynamic(user, rpsl.email, subject, "Test Message");
+        await Rpsl.updateOne({ _id: rpsl._id }, { send: true });
+      } catch (err) {
+        console.log("Failed for recipient:", rpsl.email);
+      }
+    }
+
+    res.json({ success: true, message: "All emails sent!" });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Failed to send emails" });
+  }
+});
+
+
+
+
+// const testEmail = async () => {
+//   const user = {
+//     email: "sy1582351@gmail.com",
+//     refresh_token: "1//0gb4857I0t-FpCgYIARAAGBASNwF-L9Ir_-Yt2UHx_IIhF9Cb0ieiDCxSaD9zdHEfoSp987rpRp_gQ--3J3d_GxRiSlRR3juUCPU"
+//   };
+
+//   const recipient = "rahul896916@gmail.com";
+
+//   await sendEmailDynamic(user, recipient);
+// };
+
+// testEmail();
 
 
 module.exports = router; 
