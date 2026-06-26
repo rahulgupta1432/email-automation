@@ -1,7 +1,7 @@
 const nodemailer = require("nodemailer");
 const path = require("path");
 const chalk = require("chalk");
-const {emailBody,subject} = require('../data/emailBody')
+const {emailBody,subject, getEmailTemplate} = require('../data/emailBody')
 require("dotenv").config();
 
 // Nodemailer setup
@@ -42,4 +42,42 @@ const sendEmail = async (recipient) => {
     }
   };
 
-  module.exports = { transporter, sendEmail };
+
+
+  
+
+const sendEmailByGetTemplate = async ({ email, user }) => {
+  const mailOptions = {
+    from: process.env.PROD_EMAIL,
+    to: email, // company email
+    subject: `Application for ${user.position} - ${user.name}`||"Application for Seaman Job",
+    html: getEmailTemplate(user), // 🔥 dynamic template
+    attachments: [
+      {
+        filename: `${user.name || "resume"}.pdf`,
+        // path: user.resumePath || path.join(__dirname, "../VIJAY-RESUME.pdf"),
+        path:  path.join(__dirname, "../VIJAY-RESUME.pdf"),
+      },
+    ],
+  };
+
+  try {
+    await transporter.sendMail(mailOptions);
+
+    console.log(
+      chalk.green(`✅ Email sent: ${user.email} → ${email}`)
+    );
+
+  } catch (error) {
+    console.log(
+      chalk.red(`❌ Failed: ${user.email} → ${email}`),
+      error.message
+    );
+
+    throw error;
+  }
+};
+
+
+
+  module.exports = { transporter, sendEmail,sendEmailByGetTemplate };

@@ -1,5 +1,9 @@
 const Email = require("../model/emailModel"); // Adjust the path as necessary
 const chalk = require('chalk');
+const User = require("../model/userModel");
+const { sendEmail, sendEmailByGetTemplate } = require("../config/gmailConfig");
+const Rpsl = require("../model/RpslModel");
+
 
 // GET /api/v1/email/all 
 const getAllEmails = async (req, res) => {
@@ -113,6 +117,140 @@ const getUnsentEmails = async () => {
   }
 };
 
+
+
+
+// v2
+
+
+const DAILY_LIMIT = 50;      // per user
+const MAX_RETRY = 3;
+const DELAY = 3000;         // 2 sec
+
+const delay = (ms) => new Promise(res => setTimeout(res, ms));
+
+const randomDelay = () => Math.floor(Math.random() * 3000) + 2000;
+
+const sendBulkEmails = async (req, res) => {
+  try {
+    const users = await User.find();
+    const companies = await Rpsl.find({ email: { $ne: "" } });
+
+    let report = [];
+    let created = 0;
+
+    for (const user of users) {
+
+      // 🔥 STEP 1: AUTO CREATE ENTRIES (IMPORTANT)
+      for (const company of companies) {
+        try {
+          await Email.create({
+            email: company.email,
+            userId: user._id,
+            companyId: company._id,
+            status: "pending"
+          });
+          created++;
+        } catch (err) {
+          console.log("Loop Catch Error",err)
+          // duplicate ignore
+        }
+      }
+
+      // 🧠 DAILY COUNT
+      const start = new Date();
+      start.setHours(0, 0, 0, 0);
+
+      const end = new Date();
+      end.setHours(23, 59, 59, 999);
+
+      const sentToday = await Email.countDocuments({
+        userId: user._id,
+        status: "sent",
+        createdAt: { $gte: start, $lte: end }
+      });
+
+      if (sentToday >= DAILY_LIMIT) {
+        report.push({
+          user: user.email,
+          status: "SKIPPED",
+          reason: "Daily limit reached"
+        });
+        continue;
+      }
+
+      // 📧 FETCH PENDING
+      const emails = await Email.find({
+        userId: user._id,
+        status: { $in: ["pending", "failed"] },
+        retryCount: { $lt: MAX_RETRY }
+      }).limit(DAILY_LIMIT - sentToday);
+      console.log(chalk.blue(`Sending emails for user: ${user.email}, Count: ${emails.length}`));
+
+      for (const mail of emails) {
+        try {
+          mail.lastAttemptAt = new Date();
+          await mail.save();
+
+          await sendEmailByGetTemplate({
+            email: mail.email,
+            user: user
+          });
+
+          // ✅ SUCCESS
+          mail.status = "sent";
+          mail.send = true;
+          mail.sentAt = new Date();
+          await mail.save();
+
+          report.push({
+            user: user.email,
+            to: mail.email,
+            status: "SENT"
+          });
+
+          console.log(`✅ ${user.email} → ${mail.email}`);
+
+        } catch (err) {
+          // ❌ FAIL
+          mail.status = "failed";
+          mail.retryCount += 1;
+          mail.lastError = err.message;
+          await mail.save();
+
+          report.push({
+            user: user.email,
+            to: mail.email,
+            status: "FAILED"
+          });
+
+          console.log(`❌ ${user.email} → ${mail.email}`);
+        }
+
+        await delay(DELAY);
+      }
+
+      await delay(randomDelay()); //random delay because sent seprate mails
+    }
+
+    return res.json({
+      success: true,
+      message: "Create + Send completed",
+      createdEntries: created,
+      report
+    });
+
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({
+      success: false,
+      message: "Server error"
+    });
+  }
+};
+
+
+
 module.exports = {
   getAllEmails,
   getSentEmails,
@@ -120,4 +258,5 @@ module.exports = {
   deleteEmails,
   deleteGmailRecords,
   getUnsentEmails,
+  sendBulkEmails
 };

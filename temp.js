@@ -1,4 +1,5 @@
 const axios = require("axios");
+// const puppeteer = require("puppeteer");
 const cheerio = require("cheerio");
 const Rpsl = require("./model/RpslModel");
 
@@ -55,5 +56,8 @@ async function scrapeRPSL() {
         throw error;
     }
 }
+
+
+
 
 module.exports = { scrapeRPSL };

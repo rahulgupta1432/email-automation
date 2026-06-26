@@ -1,5 +1,5 @@
 const express = require("express");
-const { getSentEmails,getNotSentEmails,deleteEmails,getAllEmails,deleteGmailRecords } = require('../controller/emailController');
+const { getSentEmails,getNotSentEmails,deleteEmails,getAllEmails,deleteGmailRecords, sendBulkEmails } = require('../controller/emailController');
 const { sendEmail } = require("../config/gmailConfig");
 const chalk = require("chalk");
 const { scrapeAllInfo } = require("../controller/scrapperController");
@@ -81,5 +81,10 @@ router.get("/submit", async (req, res) => {
 
 // testEmail();
 
+
+
+
+// v2
+router.get("/send-bulk", sendBulkEmails);
 
 module.exports = router; 
