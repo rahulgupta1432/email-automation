@@ -30,7 +30,7 @@ const registerationFormUserValidation=async(user)=>{
         hscPercent:joi.string().required(),
         college:joi.string().required(),
         resumePath:joi.string(),
-        position:joi.string().required(),
+        rank:joi.string().required(),
     });
     let valid = await schema
     .validateAsync(user, { abortEarly: false })
@@ -94,6 +94,32 @@ const loginValidation=async(user)=>{
 
 
 
+
+const createUserValidation=async(user)=>{
+    const schema=joi.object({
+      firstName:joi.string().required(),
+      lastName:joi.string().required(),
+      email:joi.string().email().required(),
+      rank:joi.string().required(),
+      password:joi.string().required()
+    })
+    let valid = await schema
+    .validateAsync(user, { abortEarly: false })
+    .catch((error) => {
+      return { error };
+    });
+  if (!valid || (valid && valid.error)) {
+    let msg = [];
+    for (let i of valid.error.details) {
+      msg.push(i.message);
+    }
+    return { error: msg };
+  }
+  return { data: valid };
+}
+
+
+
 const resetPasswordValidation=async(user)=>{
     const schema=joi.object({
         otp:joi.string().min(4).max(4).required(),
@@ -117,5 +143,6 @@ const resetPasswordValidation=async(user)=>{
 
 
 module.exports={
-  registerationFormUserValidation,loginValidation,verifyOtpValidation,resetPasswordValidation
+  registerationFormUserValidation,loginValidation,verifyOtpValidation,resetPasswordValidation,
+  createUserValidation
 }

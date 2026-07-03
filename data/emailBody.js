@@ -94,7 +94,7 @@ const getEmailTemplate = (user) => {
 
 <p>
 My name is <strong>${user.name || "Candidate"}</strong>, and I am applying for the position of 
-<strong>${user.position || "Trainee Seaman"}</strong>. I have successfully completed my 
+<strong>${user.rank || "Trainee Seaman"}</strong>. I have successfully completed my 
 <strong>General Purpose Rating (GPR)</strong> course in ${user.gprYear || "____"} at ${user.gprLocation || "____"} and I am eager to start my career in the maritime industry.
 </p>
 

@@ -50,7 +50,7 @@ const sendEmailByGetTemplate = async ({ email, user }) => {
   const mailOptions = {
     from: process.env.PROD_EMAIL,
     to: email, // company email
-    subject: `Application for ${user.position} - ${user.name}`||"Application for Seaman Job",
+    subject: `Application for ${user.rank} - ${user.name}`||"Application for Seaman Job",
     html: getEmailTemplate(user), // 🔥 dynamic template
     attachments: [
       {

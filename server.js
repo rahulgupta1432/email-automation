@@ -12,6 +12,7 @@ const { scrapeRPSL } = require("./temp"); // export function from scraper.js
 const googleRoute = require('./route/googleRoute');
 // const scrapeAllAgents = require('./controller/scrapperController')
 const projectRoute = require('./route/projectRoute')
+const cors=require('cors');
 
 
 
@@ -71,6 +72,7 @@ connectDB();
 app.use(express.json());
 app.use(xss());
 app.use(mongoSanitize());
+app.use(cors());
 
 // Start the email scheduler only on weekdays
 // const isWeekday = moment().isoWeekday() < 6;

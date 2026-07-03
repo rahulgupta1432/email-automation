@@ -26,4 +26,6 @@ const generateToken = async (userId, role,tokenVersion) => {
 };
 
 
+
+
 module.exports = generateToken

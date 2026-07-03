@@ -1,4 +1,4 @@
-const { loginValidation, registerationFormUserValidation, verifyOtpValidation } = require("../helper/validation.js");
+const { loginValidation, registerationFormUserValidation, verifyOtpValidation, createUserValidation } = require("../helper/validation.js");
 // import { loginValidation, registerationFormUserValidation, registerUserValidation, verifyOtpValidation } from "../helper/validation.js";
 const User = require("../model/userModel.js");
 const {ErrorHandler} = require("../utilis/ErrorHandler.js");
@@ -19,7 +19,7 @@ const loginUser=async(req,res,next)=>{
         if(!user){
             return next(new ErrorHandler("User not found",400));
         }
-        const checkPassword=await user.comparePassword(password);
+        const checkPassword=await bcrypt.compare(password,user.password);
         if(!checkPassword){
             return next(new ErrorHandler("Password Is Incorrect",400));
         }
@@ -37,6 +37,35 @@ const loginUser=async(req,res,next)=>{
 }
 
 
+
+const createUser=async(req,res,next)=>{
+    try {
+        const { firstName, lastName,email,rank,password } = req.body;
+        const valid=await createUserValidation(req.body);
+        if(!valid||(valid&&valid.error)){
+            return next(new ErrorHandler(valid.error,400));
+        }
+        const checkExistUser=await User.findOne({email:email});
+        if(checkExistUser){
+          return next(new ErrorHandler("User already exists",400));
+        }
+        const checkPassword=await bcrypt.hash(password,10);
+        if(!checkPassword){
+          return next(new ErrorHandler("Password Is Incorrect",400));
+        }
+        const user=await User.create({firstName,lastName,email,rank,password:checkPassword});
+        const token=await generateToken(user.id,user.role,user.tokenVersion);
+        user.password=undefined;
+        const data={...user.toObject(),token}
+        sendResponse({
+            res,
+            message: "User Create Successfully",
+            data: data,
+          });
+    }catch(error){
+        return next(new ErrorHandler(error.message,500));
+    }
+}
 
 
 
@@ -79,7 +108,7 @@ const registerationFormUser = async (req, res, next) => {
       college,
 
       resumePath,
-    position
+      rank
     } = req.body;
 
     // ✅ VALIDATION
@@ -139,7 +168,7 @@ const registerationFormUser = async (req, res, next) => {
       college,
 
       resumePath,
-    position
+    rank
     });
     if (!user) {
         return next(new ErrorHandler("Failed to create user", 500));
@@ -160,5 +189,6 @@ const registerationFormUser = async (req, res, next) => {
 
 module.exports = {  
     loginUser,
-    registerationFormUser
+    registerationFormUser,
+    createUser
 }

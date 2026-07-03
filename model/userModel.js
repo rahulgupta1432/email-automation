@@ -3,8 +3,9 @@ const mongoose = require("mongoose");
 const userSchema = new mongoose.Schema({
   name: {
     type: String,
-    required: true,
   },
+  firstName: String,
+  lastName: String,
   email: { type: String, required: true, unique: true },
     phone: String,
   address: String,
@@ -38,13 +39,17 @@ const userSchema = new mongoose.Schema({
   hscYear: String,
   hscPercent: String,
   college: String,
-  position:String,
+  rank:String,
   resumePath: String,
   password: String,
   role:String,
   access_token: String,
   refresh_token: String,
   token_expiry: Date,
+  tokenVersion: {
+    type: Number,
+    default: 0,
+  },
 });
 
 const User = mongoose.model('User', userSchema);
