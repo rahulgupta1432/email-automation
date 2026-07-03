@@ -19,7 +19,6 @@ const cors=require('cors');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
-const OpenAI = require("openai");
 
 
 
@@ -33,35 +32,7 @@ const client = new OpenAI({
   baseURL: "https://dashscope-intl.aliyuncs.com/compatible-mode/v1", // Qwen endpoint
 });
 
-// Simple route to test AI
-app.get("/api/qwen", async (req, res) => {
-  try {
-    // Get user input from query parameter
-    const userMessage = req.query.message || "Tell me about Mumbai";
 
-    // Make API call to Qwen model
-    const response = await client.chat.completions.create({
-      model: "qwen-max", // or "qwen-turbo", "qwen-coder"
-      messages: [
-        { role: "system", content: "You are a helpful assistant." },
-        { role: "user", content: userMessage },
-      ],
-    });
-
-    // Send response back
-    res.json({
-      success: true,
-      message: userMessage,
-      reply: response.choices[0].message.content,
-    });
-  } catch (err) {
-    console.error("Error:", err);
-    res.status(500).json({
-      success: false,
-      error: err.message || "Something went wrong",
-    });
-  }
-});
 
 
 
