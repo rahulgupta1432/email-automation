@@ -27,15 +27,6 @@ const PORT = process.env.PORT || 5000;
 
 
 
-const client = new OpenAI({
-  apiKey: process.env.QWEN_API_KEY,
-  baseURL: "https://dashscope-intl.aliyuncs.com/compatible-mode/v1", // Qwen endpoint
-});
-
-
-
-
-
 // const Flag = process.env.Flag == 'true';
 
 connectDB();
