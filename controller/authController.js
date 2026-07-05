@@ -32,6 +32,7 @@ const loginUser=async(req,res,next)=>{
             data: data,
           });
     }catch(error){
+      console.log("Login Error:", error);
         return next(new ErrorHandler(error.message,500));
     }
 }
