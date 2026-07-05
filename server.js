@@ -50,12 +50,12 @@ app.use(cors());
 
 
 
-
-
 // Add a route for the root URL
 app.get("/", (req, res) => {
   res.send("Welcome to the Email Scheduler!"); // Simple response for root URL
 });
+
+
 
 // app.use('/api/v1/email',restrictToPostman,emailRoute)
 app.use('/api/v1/email',emailRoute)
@@ -107,6 +107,7 @@ app.get("/rpsl", async (req, res) => {
 // app.listen(PORT, () => {
 //   console.log(chalk.green(`Server is running on port ${PORT}`));
 // });
+
 
 app.all('*', (req, res, next) => {
    return res.status(404).json({
