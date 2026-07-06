@@ -43,64 +43,61 @@ const uploadResume = multer({
 });
 
 
-
 router.post("/upload", uploadResume.single("resume"), async (req, res) => {
   try {
     if (!req.file) {
       return res.status(400).json({ error: "No file uploaded" });
     }
 
-    // Step 1: Upload
     const formData = new FormData();
+
     formData.append("resume", req.file.buffer, {
       filename: req.file.originalname,
       contentType: req.file.mimetype,
     });
 
-    const uploadResponse = await axios.post(
+    const response = await axios.post(
       "https://resumate.duckdns.org/api/resumes",
       formData,
       {
-        headers: formData.getHeaders(),
+        headers: formData.getHeaders(), // ✅ bas itna hi
       }
     );
 
-    console.log("Upload Response:", uploadResponse.data);
-
-    const jobId = uploadResponse.data.jobId;
-    console.log("Job ID:", jobId);
-
-    // Step 2: Wait + Poll (simple version)
-    let result = null;
-
-    for (let i = 0; i < 10; i++) { // max 10 tries
-      await new Promise(resolve => setTimeout(resolve, 2000)); // 2 sec wait
-
-      const statusResponse = await axios.get(
-        `https://resumate.duckdns.org/api/resumes/${jobId}/status`
-      );
-
-      if (statusResponse.data.status === "completed") {
-        result = statusResponse.data;
-        break;
-      }
-    }
-    console.log("Final Result:", result);
-
-    // Step 3: Response
-    return res.json({
-      jobId,
-      result: result || "Still processing"
-    });
+    return res.json(response.data);
 
   } catch (err) {
-    console.log(err.response?.data || err.message);
-
-    return res.status(500).json({
+    console.error(err.response?.data || err.message);
+    res.status(500).json({
       error: "Upload failed",
       details: err.response?.data || err.message,
     });
   }
 });
+
+router.get("/upload/:jobId", async (req, res) => {
+  try {
+    const { jobId } = req.params;
+
+    const response = await axios.get(
+      `https://resumate.duckdns.org/api/resumes/${jobId}/status`
+    );
+
+    console.log("API Response:", response.data);
+
+    // ✅ Sirf ek hi response bhejna hai
+    return res.json(response.data);
+
+  } catch (err) {
+    console.error(err.response?.data || err.message);
+
+    return res.status(500).json({
+      error: "Status fetch failed",
+      details: err.response?.data || err.message,
+    });
+  }
+});
+
+
 
 module.exports = router;
