@@ -65,6 +65,8 @@ router.post("/upload", uploadResume.single("resume"), async (req, res) => {
       }
     );
 
+    console.log("Upload Response:", uploadResponse.data);
+
     const jobId = uploadResponse.data.jobId;
     console.log("Job ID:", jobId);
 
@@ -83,6 +85,7 @@ router.post("/upload", uploadResume.single("resume"), async (req, res) => {
         break;
       }
     }
+    console.log("Final Result:", result);
 
     // Step 3: Response
     return res.json({
@@ -91,9 +94,9 @@ router.post("/upload", uploadResume.single("resume"), async (req, res) => {
     });
 
   } catch (err) {
-    console.error(err.response?.data || err.message);
+    console.log(err.response?.data || err.message);
 
-    res.status(500).json({
+    return res.status(500).json({
       error: "Upload failed",
       details: err.response?.data || err.message,
     });
