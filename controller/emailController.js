@@ -9,6 +9,15 @@ const Itf = require("../model/itfModel");
 // GET /api/v1/email/all 
 const getAllEmails = async (req, res) => {
   try {
+    const {type} = req.query;
+    if(type && type === "itf"){
+      const allEmails = await Itf.find({ });
+      return res.status(200).json({
+        status: "success",
+        count: allEmails.length,
+        data: "Please Contact Admin!",
+      });
+    }
     // Find all emails where send is true
     const allEmails = await RPSL.find({ });
 
@@ -26,14 +35,25 @@ const getAllEmails = async (req, res) => {
 // GET /api/v1/email/sent 
 const getSentEmails = async (req, res) => {
   try {
-    // Find all emails where send is true
-    const sentEmails = await RPSL.find({ send: true });
+    const {type} = req.query;
+    if(type && type === "itf"){
+      const sentEmails = await Itf.find({ send: true });
+      return res.status(200).json({
+        status: "success",
+        count: sentEmails.length,
+        data: sentEmails,
+      });
+    }else{
 
-    res.status(200).json({
-      status: "success",
-      count: sentEmails.length,
-      data: sentEmails,
-    });
+      // Find all emails where send is true
+      const sentEmails = await RPSL.find({ send: true });
+      
+      res.status(200).json({
+        status: "success",
+        count: sentEmails.length,
+        data: sentEmails,
+      });
+    }
   } catch (error) {
     console.error("Error fetching sent emails:", error);
     return res.status(500).json({ message: "Server error", error: error.message });
@@ -271,6 +291,8 @@ const sendBulkEmails = async (req, res) => {
     });
   }
 };
+
+
 
 
 
