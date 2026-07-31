@@ -2,14 +2,15 @@ const Email = require("../model/emailModel"); // Adjust the path as necessary
 const chalk = require('chalk');
 const User = require("../model/userModel");
 const { sendEmail, sendEmailByGetTemplate } = require("../config/gmailConfig");
-const Rpsl = require("../model/RpslModel");
+const RPSL = require("../model/RpslModel");
+const Itf = require("../model/itfModel");
 
 
 // GET /api/v1/email/all 
 const getAllEmails = async (req, res) => {
   try {
     // Find all emails where send is true
-    const allEmails = await Email.find({ });
+    const allEmails = await RPSL.find({ });
 
     res.status(200).json({
       status: "success",
@@ -26,7 +27,7 @@ const getAllEmails = async (req, res) => {
 const getSentEmails = async (req, res) => {
   try {
     // Find all emails where send is true
-    const sentEmails = await Email.find({ send: true });
+    const sentEmails = await RPSL.find({ send: true });
 
     res.status(200).json({
       status: "success",
@@ -43,7 +44,7 @@ const getSentEmails = async (req, res) => {
 const getNotSentEmails = async (req, res) => {
   try {
     // Find all emails where send is true
-    const notSentEmails = await Email.find({ send: false });
+    const notSentEmails = await RPSL.find({ send: false });
 
     res.status(200).json({
       status: "success",
@@ -67,7 +68,7 @@ const deleteEmails = async (req, res) => {
   }
 
   try {
-    const result = await Email.deleteMany({ email: { $in: emailsToDelete } });
+    const result = await RPSL.deleteMany({ email: { $in: emailsToDelete } });
     res.status(200).json({ message: 'Emails deleted successfully', result });
   } catch (error) {
     console.error('Error deleting emails:', error);
@@ -80,7 +81,7 @@ const deleteEmails = async (req, res) => {
 const deleteGmailRecords = async (req, res) => {
     try {
         // Use Mongoose to delete records with @gmail.com in the email field
-        const result = await Email.deleteMany({ email: { $regex: /@gmail\.com$/, $options: 'i' } });
+        const result = await RPSL.deleteMany({ email: { $regex: /@gmail\.com$/, $options: 'i' } });
         // Check how many records were deleted
         if (result.deletedCount > 0) {
             return res.status(200).json({ message: `${result.deletedCount} records deleted successfully.` });
@@ -97,7 +98,30 @@ const deleteGmailRecords = async (req, res) => {
 // Function to get random unsent emails from the collection
 const getUnsentEmails = async () => {
   try {
-    const unsentEmails = await Email.aggregate([
+    const unsentEmails = await RPSL.aggregate([
+      { $match: { send: false } }, // Filter emails where send is false
+      { $sample: { size: 50 } }, // Get random 10 emails
+    ]);
+    
+    if (unsentEmails.length === 0) {
+      console.log(chalk.yellow("No unsent emails found."));
+      return []; // Return empty array or handle appropriately
+    }
+    
+    return unsentEmails;
+  } catch (error) {
+    console.log(
+      chalk.red("Error fetching unsent emails from the database"),
+      error
+    );
+    throw error;
+  }
+};
+
+
+const getUnsentITFEmails = async () => {
+  try {
+    const unsentEmails = await Itf.aggregate([
       { $match: { send: false } }, // Filter emails where send is false
       { $sample: { size: 50 } }, // Get random 10 emails
     ]);
@@ -119,7 +143,6 @@ const getUnsentEmails = async () => {
 
 
 
-
 // v2
 
 
@@ -134,7 +157,7 @@ const randomDelay = () => Math.floor(Math.random() * 3000) + 2000;
 const sendBulkEmails = async (req, res) => {
   try {
     const users = await User.find();
-    const companies = await Rpsl.find({ email: { $ne: "" } });
+    const companies = await RPSL.find({ email: { $ne: "" } });
 
     let report = [];
     let created = 0;
@@ -144,7 +167,7 @@ const sendBulkEmails = async (req, res) => {
       // 🔥 STEP 1: AUTO CREATE ENTRIES (IMPORTANT)
       for (const company of companies) {
         try {
-          await Email.create({
+          await RPSL.create({
             email: company.email,
             userId: user._id,
             companyId: company._id,
@@ -164,7 +187,7 @@ const sendBulkEmails = async (req, res) => {
       const end = new Date();
       end.setHours(23, 59, 59, 999);
 
-      const sentToday = await Email.countDocuments({
+      const sentToday = await RPSL.countDocuments({
         userId: user._id,
         status: "sent",
         createdAt: { $gte: start, $lte: end }
@@ -180,7 +203,7 @@ const sendBulkEmails = async (req, res) => {
       }
 
       // 📧 FETCH PENDING
-      const emails = await Email.find({
+      const emails = await RPSL.find({
         userId: user._id,
         status: { $in: ["pending", "failed"] },
         retryCount: { $lt: MAX_RETRY }
@@ -258,5 +281,6 @@ module.exports = {
   deleteEmails,
   deleteGmailRecords,
   getUnsentEmails,
-  sendBulkEmails
+  sendBulkEmails,
+  getUnsentITFEmails
 };

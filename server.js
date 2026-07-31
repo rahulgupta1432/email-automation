@@ -6,7 +6,7 @@ require("dotenv").config();
 const chalk = require("chalk");
 const connectDB = require("./config/db");
 const emailRoute = require('./route/emailRoute')
-const scheduleEmails = require('./utilis/scheduleEmails')
+const {scheduleEmails, scheduleITF} = require('./utilis/scheduleEmails')
 // const { restrictToPostman } = require('./middleware/authMiddleware');
 const { scrapeRPSL } = require("./temp"); // export function from scraper.js
 const googleRoute = require('./route/googleRoute');
@@ -38,16 +38,18 @@ app.use(mongoSanitize());
 app.use(cors());
 
 // Start the email scheduler only on weekdays
-// const isWeekday = moment().isoWeekday() < 6;
+const isWeekday = moment().isoWeekday() < 7;
 
 // if (isWeekday) {
-//   scheduleEmails();
+  scheduleEmails();
 // } else {
-//   console.log(chalk.blue("Today is a weekend, no emails will be sent."));
+  // console.log(chalk.blue("Today is a weekend, no emails will be sent."));
 // }
 
 
 
+// ITF cron
+scheduleITF();
 
 
 // Add a route for the root URL

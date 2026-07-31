@@ -1,10 +1,12 @@
 const cron = require("node-cron");
 const chalk = require('chalk'); // Ensure chalk is imported
 const moment = require('moment-timezone'); // Ensure moment is imported
-const Email = require('../model/emailModel')
+// const Email = require('../model/emailModel')
 const { transporter } = require('../config/gmailConfig')
-const { getUnsentEmails} = require('../controller/emailController')
+const { getUnsentEmails, getUnsentITFEmails} = require('../controller/emailController')
 const { sendEmail } = require('../config/gmailConfig')
+const RPSL = require('../model/RpslModel');
+const Itf = require("../model/itfModel");
 
 let isProcessing = false;
 
@@ -13,7 +15,7 @@ const scheduleEmails = () => {
     // Cron job: run every hour from 9AM to 1PM & 3PM TO 5PM IST, Monday to Friday (0 9-14,15-17 * * 1-5) 
 
     cron.schedule(
-      "0 9-12,15-17 * * 1-5", 
+      "0 9-13,15-17 * * 1-6", 
       // "0 9-12,15-17 * * 1-5",
       // "*/1 * * * *",  //every minute for testing
       // "58 18 * * 1-5",
@@ -35,12 +37,12 @@ const scheduleEmails = () => {
   
         const currentHour = moment().tz("Asia/Kolkata"); // Get the current time in IST
   
-        // Check if it's after 5:10 PM
-        if (currentHour.isAfter(moment("17:10", "HH:mm"))) {
-          console.log(chalk.blue("It's after business hours, no more emails will be sent today."));
-          isProcessing = false; // Reset the flag if no emails will be sent
-          return;
-        }
+        // // Check if it's after 5:10 PM
+        // if (currentHour.isAfter(moment("17:10", "HH:mm"))) {
+        //   console.log(chalk.blue("It's after business hours, no more emails will be sent today."));
+        //   isProcessing = false; // Reset the flag if no emails will be sent
+        //   return;
+        // }
   
         try {
           const emailsToSend = await getUnsentEmails();
@@ -56,7 +58,7 @@ const scheduleEmails = () => {
               const email = emailsToSend[count];
               try {
                 // Double-check if the email is still unsent before sending
-                const freshEmail = await Email.findById(email._id);
+                const freshEmail = await RPSL.findById(email._id);
                 if (!freshEmail || freshEmail.send === true || !email.email) {
                   console.log(
                     chalk.blue(
@@ -71,7 +73,7 @@ const scheduleEmails = () => {
                 await sendEmail(email.email);
   
                 // Update the email document's 'send' field to true after successful send
-                await Email.updateOne(
+                await RPSL.updateOne(
                   { _id: email._id },
                   { $set: { send: true } }
                 );
@@ -106,4 +108,104 @@ const scheduleEmails = () => {
     );
   };
 
-module.exports = scheduleEmails  
+
+  let isProcessingITF = false;
+
+
+const scheduleITF = () => {
+  console.log("Starting ITF email scheduling...");
+
+  cron.schedule(
+    // "0 18-23 * * 1-6", // 🌙 Evening/Night India (International timing)
+    "*/1 * * * *", // testing ke liye
+    async () => {
+      if (isProcessingITF) {
+        console.log(
+          chalk.yellow(
+            "ITF Email processing already running. Skipping..."
+          )
+        );
+        return;
+      }
+
+      isProcessingITF = true;
+
+      console.log(
+        "ITF Cron triggered at:",
+        moment().tz("Asia/Kolkata").format("YYYY-MM-DD HH:mm:ss")
+      );
+
+      try {
+        const emailsToSend = await getUnsentITFEmails();
+
+        if (emailsToSend.length === 0) {
+          console.log(chalk.yellow("No ITF emails left to send."));
+          isProcessingITF = false;
+          return;
+        }
+
+        let count = 0;
+
+        const intervalId = setInterval(async () => {
+          if (count < emailsToSend.length) {
+            const email = emailsToSend[count];
+
+            try {
+              const freshEmail = await Itf.findById(email._id);
+
+              if (!freshEmail || freshEmail.send === true || !email.email) {
+                console.log(
+                  chalk.blue(`Skipping ITF email: ${email.email}`)
+                );
+                count++;
+                return;
+              }
+
+              await sendEmail(email.email);
+
+              await Itf.updateOne(
+                { _id: email._id },
+                { $set: { send: true } }
+              );
+
+              count++;
+            } catch (error) {
+              console.log(
+                chalk.red(`Failed to send ITF email: ${email.email}`),
+                error
+              );
+            }
+          } else {
+            clearInterval(intervalId);
+            isProcessingITF = false;
+
+            console.log(
+              chalk.green("All ITF emails processed successfully.")
+            );
+
+            // Optional transporter close
+            const currentHour = moment().tz("Asia/Kolkata");
+            if (currentHour.hour() >= 23) {
+              transporter.close();
+              console.log(
+                chalk.green("Transporter closed after ITF emails.")
+              );
+            }
+          }
+        }, 15000); // 15 sec delay
+
+      } catch (error) {
+        console.log(
+          chalk.red("Error in ITF email scheduler"),
+          error
+        );
+        isProcessingITF = false;
+      }
+    },
+    {
+      timezone: "Asia/Kolkata",
+    }
+  );
+};
+
+module.exports = {  scheduleEmails, scheduleITF };

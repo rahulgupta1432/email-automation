@@ -37,8 +37,8 @@ const sendEmailDynamic = async (user, recipientEmail, subject = "", message = ""
       html: generateEmailBody(user.name),
       attachments: [
         {
-          filename: "VIJAY-RESUME.pdf", // Specify the filename you want in the email
-          path: path.join(__dirname, "../VIJAY-RESUME.pdf"), // Use the path to your PDF
+          filename: "RAHUL GUPTA TR. OS RESUME.pdf", // Specify the filename you want in the email
+          path: path.join(__dirname, "../RAHUL GUPTA TR. OS RESUME.pdf"), // Use the path to your PDF
         },
       ],
     });

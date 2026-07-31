@@ -27,8 +27,8 @@ const sendEmail = async (recipient) => {
       html: emailBody,
       attachments: [
         {
-          filename: "VIJAY-RESUME.pdf", // Specify the filename you want in the email
-          path: path.join(__dirname, "../VIJAY-RESUME.pdf"), // Use the path to your PDF
+          filename: "RAHUL GUPTA TR. OS RESUME.pdf", // Specify the filename you want in the email
+          path: path.join(__dirname, "../RAHUL GUPTA TR. OS RESUME.pdf"), // Use the path to your PDF
         },
       ],
     };
@@ -55,8 +55,8 @@ const sendEmailByGetTemplate = async ({ email, user }) => {
     attachments: [
       {
         filename: `${user.name || "resume"}.pdf`,
-        // path: user.resumePath || path.join(__dirname, "../VIJAY-RESUME.pdf"),
-        path:  path.join(__dirname, "../VIJAY-RESUME.pdf"),
+        // path: user.resumePath || path.join(__dirname, "../RAHUL GUPTA TR. OS RESUME.pdf"),
+        path:  path.join(__dirname, "../RAHUL GUPTA TR. OS RESUME.pdf"),
       },
     ],
   };
