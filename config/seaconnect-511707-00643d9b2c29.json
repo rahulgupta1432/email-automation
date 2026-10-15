@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "seaconnect-511707",
+  "private_key_id": "00643d9b2c29e23bee0ff3000d76991cd0c8fe65",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCuYUW26c3KUt+Z\ntTB8uvU/kD3wOxufvtc1TaqTz9AW4m1r9xiztGz9pR9uC0P7WDssPK0e7LbdEIca\nla6UDx/oaNh7p5pJEjfGI342kLUbKCseRxd6metaj8tolNGMYs04Ob9sIb6UJufK\nrqGYf9DXUTQvxkqmpGVAvnyp9NXwaob2O2WRZs3oHn5igMnhFx3/rSt2KDrJN1n5\niXbA6DHsmwlxfLeVyCxhZOoK3hDU7nU137nsL+GOBknt7JDxihUhWmoYpUDKCRbE\n0EGFdVWAGb9Dv9bJc4m/YfyF6P30U15weBdIMcyGgP800tsUm2Vlvx7/iYgtWPgm\nGH0qCn8XAgMBAAECggEABRTfS0bB7IfJ20sIeC++0x4CA3zGmzsKGkrnLWg6QTYu\nGkKLCIWVHX/1jAK/43kYqzIhK1511Eqeyvt1zY4EtIRzWxse3qZkL4uXYQr4D4d2\nD1ksAMTUMwFUJTDT3iN/N5rfxTpCy4wBQ1PWcGWT+pyYP6a51psvqHTW4ZgnQv8l\npRHCHOQkMJWuB91u1dTBlyQoUsh8fTI7FEPtKfWlma9OM4GMSqyLYHfvt36uBRhG\nJpa2qzM6kkzsY+ToXASB+H+gvY2evoJ9/hdeNWCWtAFGS3cVTFtKb3LBcQOrbqxb\ngGrGMO+AfvWzg7bX//567MgRj+UIZ+57lu/PUhejIQKBgQDjgc1jKhLTJca0O7rB\nrthG6svM9a5CJzfN9Exl7o4IPECrS9iKAPTVGhR4mW5a8vW5Rfft+vBSio9+DkhD\nETCCsXzlwRZyAx1uusg7hYC+r7YRqKiARmeNrVCu5DeQ64ByPT7ik7czXxaS2ItM\n8LWaFw2QOLx0VtD9SoN4hXhhoQKBgQDEOCQWShwyHmcG2W8CT4qgD0ZNIbPQZ2tP\n5rHAyFL21MwrWXvgV0DP0DXUSGmyEFnAN17S+OShEUzcthhpcUgPtk2WB/GArXVU\n1UE/85yuogzyvd0lRuyz/4ZBIQ0QOnV4BYi6kfSIQnnrLgOhykpNM534N/Y8wXPy\nW0jOk+qVtwKBgQCntGlobf1OdIxTE6yJVY/MRwxQW9JGpY43XZxrjzxXycKKAvDu\nWeIgrIbml4OHu41zM6adYNuCnO1FqNWPyr4NuTQuUPVwuecaVsl/RtwutGvr/H2p\ngTyYbWgKY+SqCU+35nnSn7zuO2vyd3nID7BulAvFgm04/T41WJYtY4XnwQKBgEld\nlGChJRm4NF1jPxZmFzbxfx+n0kvB32Xoo92pCRwxRIWQ17hx51HMT9Qnnx1s76Hn\nEhVf6lwu08ZSb549NOxrBWdrYOjz8kLd2Z/HvnWtMZoxU1Z0xlwm1lPTv8aplPJj\nX1Qi7oNkF6HPepwrvsxO2GnOwsrEqk2bxAU5WSTRAoGAdkSfMhJ7aogZhG4a2XSq\ncjRJhS5cI4KiyHyC2rxCT4jDzOPimkIMM8Q/y+FzU7/Vl8tGeYlq2fbUC8GDIS1J\nxSfFWrhP992oCpJw9r4TdIYbJdtFMGrDCF1Q1nA45PlpEagDd/QShPFgBsMNSRUw\n9BktAfdXMz0SgFtQwheRhIM=\n-----END PRIVATE KEY-----\n",
+  "client_email": "seaconnects@seaconnect-511707.iam.gserviceaccount.com",
+  "client_id": "105749356593426894809",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/seaconnects%40seaconnect-511707.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}
