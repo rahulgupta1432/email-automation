@@ -41,7 +41,7 @@ app.use(cors());
 const isWeekday = moment().isoWeekday() < 7;
 
 // if (isWeekday) {
-  // scheduleEmails();
+  scheduleEmails();
 // } else {
   // console.log(chalk.blue("Today is a weekend, no emails will be sent."));
 // }
