@@ -3,7 +3,6 @@ const { getSentEmails,getNotSentEmails,deleteEmails,getAllEmails,deleteGmailReco
 const { sendEmail } = require("../config/gmailConfig");
 const chalk = require("chalk");
 const { scrapeAllInfo } = require("../controller/scrapperController");
-const Email = require("../model/emailModel");
 const User = require("../model/userModel");
 const Rpsl = require("../model/RpslModel");
 const sendEmailDynamic = require("../config/gmailConfigDynamic");

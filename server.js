@@ -6,7 +6,9 @@ require("dotenv").config();
 const chalk = require("chalk");
 const connectDB = require("./config/db");
 const emailRoute = require('./route/emailRoute')
-const {scheduleEmails, scheduleITF} = require('./utilis/scheduleEmails')
+const {scheduleEmails, scheduleITF,
+  scheduleITFMultiples,scheduleEmailsMultipleUser
+} = require('./utilis/scheduleEmails')
 // const { restrictToPostman } = require('./middleware/authMiddleware');
 const { scrapeRPSL } = require("./temp"); // export function from scraper.js
 const googleRoute = require('./route/googleRoute');
@@ -49,7 +51,9 @@ const isWeekday = moment().isoWeekday() < 7;
 
 
 // ITF cron
-scheduleITF();
+// scheduleITF();
+scheduleITFMultiples()
+
 
 
 // Add a route for the root URL

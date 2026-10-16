@@ -1,7 +1,7 @@
 const Email = require("../model/emailModel"); // Adjust the path as necessary
 const chalk = require('chalk');
 const User = require("../model/userModel");
-const { sendEmail, sendEmailByGetTemplate } = require("../config/gmailConfig");
+const {  sendEmailByGetTemplate } = require("../config/gmailConfig");
 const RPSL = require("../model/RpslModel");
 const Itf = require("../model/itfModel");
 
